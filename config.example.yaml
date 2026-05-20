@@ -1,0 +1,31 @@
+# perpetual-go 配置示例
+# 复制此文件为 config.yaml 并填写真实值
+
+ethereum:
+  rpc_url: "wss://sepolia.infura.io/ws/v3/YOUR_PROJECT_ID"
+  chain_id: 11155111
+  dealer_address: "0x0000000000000000000000000000000000000000"
+  perp_btc_address: "0x0000000000000000000000000000000000000000"
+  perp_eth_address: "0x0000000000000000000000000000000000000000"
+  # 执行器私钥（order sender，需要在合约中注册为 orderSender）
+  # 生产环境请使用 KMS 或 Vault，不要明文存储
+  executor_priv_key: "YOUR_PRIVATE_KEY_HEX_WITHOUT_0x"
+
+kafka:
+  brokers:
+    - "localhost:9092"
+  topic_orders:  "perpetual.orders.new"
+  topic_cancel:  "perpetual.orders.cancel"
+  topic_fills:   "perpetual.fills.pending"
+  topic_confirm: "perpetual.fills.confirmed"
+
+order:
+  listen_addr: ":8080"
+
+matching:
+  batch_size:        20
+  batch_interval_ms: 200
+
+execution:
+  max_gas_price_gwei:  50
+  confirm_timeout_sec: 60
